@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ROOTS_001 — W/W ARCHIVE</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="grain"></div><header class="topbar"><a class="brand" href="index.html">W/W <span>ARCHIVE</span></a><div class="top-meta">DOCUMENT 001 <i></i> READ ONLY</div></header>
+<main class="document-shell">
+<a class="back" href="index.html">← ВЕРНУТЬСЯ В АРХИВ</a>
+<header class="document-head"><div class="eyebrow">ROOTS / NUMERIC RECORD / 001</div><h1>Корни</h1><p>RECOVERED FRAGMENT · AUTHOR: SHIKO · STATUS: PARTIAL</p></header>
+<article class="paper"><div class="paper-inner">
+<div class="paper-number">749156</div>
+<p>Я долго смотрела на это число.
+
+Сначала мне казалось, что оно состоит из случайных знаков. Но случайность не оставляет настолько аккуратных следов.
+
+Раздели его до основания.
+
+Не ищи сумму. Не ищи среднее.
+
+У каждого простого основания есть своя степень.
+У каждой степени — количество возможных состояний.
+
+Сосчитай все состояния.
+
+И только тогда переходи дальше.</p>
+<p class="signature">— Shiko</p>
+</div></article>
+<section class="solution">
+<h2>Восстановление записи</h2>
+<p>Введи число положительных делителей исходного числа. Если вычисления верны, архив откроет следующий материал.</p>
+<form id="answer-form"><input id="answer" inputmode="numeric" autocomplete="off" placeholder="ВВЕДИ ЧИСЛО" aria-label="Ответ"><button type="submit">ПРОВЕРИТЬ</button><div class="feedback" id="feedback" aria-live="polite"></div></form>
+</section>
+<section id="next" class="solution hidden">
+<div class="eyebrow">RECOVERED / IMAGE_002</div><h2>Вторая запись восстановлена</h2>
+<p>На листе обнаружена таблица из 24 ячеек. Воспользуйся номером, который получил при восстановлении предыдущего документа.</p>
+<div class="grid24" id="grid"></div>
+<p>Последняя ветвь хранит имя следующего файла.</p>
+<div class="next-word" id="next-word">VETV</div>
+<p class="eyebrow">NEXT FILE: VETV_002</p>
+</section>
+</main>
+<script>
+const form=document.getElementById('answer-form');
+const feedback=document.getElementById('feedback');
+const next=document.getElementById('next');
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const value=document.getElementById('answer').value.trim();
+ if(value==='24'){
+   feedback.textContent='ЗАПИСЬ ВОССТАНОВЛЕНА.';
+   next.classList.remove('hidden');
+   const grid=document.getElementById('grid');
+   if(!grid.children.length){
+     for(let i=1;i<=24;i++){
+       const cell=document.createElement('div');
+       cell.className='cell';
+       const symbol=i===24?'VETV':['·','/','∴','∅','+','×','—','⌁','○','∆','⊙','∵','≋','╱','◇','⋮','∧','⊗','∴','⌂','∽','⊖','⌁'][i-1];
+       cell.innerHTML='<small>'+String(i).padStart(2,'0')+'</small>'+symbol;
+       grid.appendChild(cell);
+     }
+   }
+   next.scrollIntoView({behavior:'smooth',block:'start'});
+ }else{
+   feedback.textContent='ОТВЕТ НЕ ПРИНЯТ. ПРОВЕРЬ РАЗЛОЖЕНИЕ.';
+ }
+});
+</script></body></html>
